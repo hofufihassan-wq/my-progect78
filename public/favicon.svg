@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141B2D"/>
+      <stop offset="100%" stop-color="#090A0F"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#568BFF"/>
+      <stop offset="50%" stop-color="#62D9E8"/>
+      <stop offset="100%" stop-color="#9A78FF"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="8" y1="20" x2="56" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#568BFF" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#62D9E8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#EAC45C" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <ellipse cx="32" cy="32" rx="22" ry="10" transform="rotate(-28 32 32)" stroke="url(#ring)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 15C33.4 24.4 39.6 30.6 49 32C39.6 33.4 33.4 39.6 32 49C30.6 39.6 24.4 33.4 15 32C24.4 30.6 30.6 24.4 32 15Z" fill="url(#spark)"/>
+  <circle cx="49" cy="18" r="2.8" fill="#EAC45C"/>
+</svg>
