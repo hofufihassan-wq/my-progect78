@@ -28,6 +28,12 @@ export const router = createRouter({
       meta: { title: 'المحاكي المتقدم' }
     },
     {
+      path: '/explainer',
+      name: 'explainer',
+      component: () => import('@/views/ExplainerView.vue'),
+      meta: { title: 'شرح الكود سطراً بسطر' }
+    },
+    {
       path: '/labs',
       name: 'labs',
       component: () => import('@/views/LabsView.vue'),

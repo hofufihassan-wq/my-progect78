@@ -25,6 +25,10 @@
             <Play :size="18" />
             متابعة التعلم الآن
           </RouterLink>
+          <RouterLink to="/explainer" class="btn btn-lg">
+            <Sparkles :size="18" />
+            شرح كودك سطراً بسطر
+          </RouterLink>
           <RouterLink to="/roadmap" class="btn btn-lg">
             <Map :size="18" />
             خريطة التعلم
@@ -227,7 +231,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { Award, Bug, Compass, FolderCheck, FolderKanban, Map, Play, RotateCcw } from 'lucide-vue-next'
+import { Award, Bug, Compass, FolderCheck, FolderKanban, Map, Play, RotateCcw, Sparkles } from 'lucide-vue-next'
 import { usePlatformStore } from '@/stores/platformStore'
 import { useAssistantStore } from '@/stores/assistantStore'
 import { ALL_LESSONS, TRACKS_META, getLessonsByTrack } from '@/data/curriculum'

@@ -275,6 +275,7 @@ const navItems = [
   { to: '/roadmap', label: 'خريطة التعلم', shortLabel: 'الخريطة', icon: Map },
   { to: `/lessons/${store.activeLesson.id}`, matchPrefix: '/lessons', label: 'الدروس التفاعلية', shortLabel: 'الدروس', icon: Compass },
   { to: '/simulator', label: 'المحاكي المتقدم', shortLabel: 'المحاكي', icon: Code2 },
+  { to: '/explainer', label: 'شرح سطر بسطر', shortLabel: 'اشرح لي', icon: Sparkles },
   { to: '/labs', label: 'مختبرات البرمجة', shortLabel: 'المختبرات', icon: FlaskConical },
   { to: '/dictionary', label: 'القاموس الذكي', shortLabel: 'القاموس', icon: BookOpen },
   { to: '/projects', label: 'المشاريع العملية', shortLabel: 'المشاريع', icon: FolderKanban },
@@ -282,7 +283,7 @@ const navItems = [
   { to: '/debug', label: 'اكتشاف الأخطاء', shortLabel: 'الأخطاء', icon: Bug }
 ]
 
-const mobileNavItems = [navItems[0], navItems[2], navItems[3], navItems[5]]
+const mobileNavItems = [navItems[0], navItems[2], navItems[4], navItems[6]]
 
 function isNavActive(item: { to: string; matchPrefix?: string }): boolean {
   if (item.to === '/') return route.path === '/'
@@ -301,6 +302,7 @@ const isCalmRoute = computed(() => {
     store.settings.focusMode ||
     route.path.startsWith('/lessons') ||
     route.path.startsWith('/simulator') ||
+    route.path.startsWith('/explainer') ||
     route.path.startsWith('/debug')
   )
 })

@@ -67,6 +67,11 @@ export interface CodeLineExplanation {
   whyNameOrPattern: string
   runtimeEffect: string
   whatIfChanged: string
+  detectedLang?: CodeLanguage
+  responsibilityBadge?: string
+  scopeContext?: string
+  primaryTermId?: string
+  isEmpty?: boolean
 }
 
 export interface BehavioralCheck {

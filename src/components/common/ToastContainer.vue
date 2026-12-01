@@ -61,6 +61,12 @@ const toastStore = useToastStore()
   padding: 12px 14px;
   border-radius: 14px;
   box-shadow: var(--shadow-lg);
+  background: rgba(11, 15, 28, 0.96);
+  backdrop-filter: blur(20px);
+}
+
+:global(html[data-theme='light']) .toast-card {
+  background: rgba(255, 255, 255, 0.97);
 }
 
 .toast-icon {

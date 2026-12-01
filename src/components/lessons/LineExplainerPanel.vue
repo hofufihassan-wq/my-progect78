@@ -21,7 +21,22 @@
       <div class="breakdown-panel" aria-live="polite">
         <div class="bd-head">
           <span class="badge badge-blue">السطر {{ selectedExplanation.lineNumber }}</span>
+          <span v-if="selectedExplanation.responsibilityBadge" class="badge badge-purple">
+            {{ selectedExplanation.responsibilityBadge }}
+          </span>
+          <span v-if="selectedExplanation.scopeContext" class="badge badge-cyan ltr-code">
+            {{ selectedExplanation.scopeContext }}
+          </span>
           <h4>{{ selectedExplanation.title }}</h4>
+          <button
+            v-if="selectedExplanation.primaryTermId"
+            type="button"
+            class="term-link"
+            @click="assistant.openQuickTerm(selectedExplanation.primaryTermId)"
+          >
+            <BookOpen :size="12" />
+            ودّني للقاموس
+          </button>
         </div>
 
         <p class="bd-summary">{{ selectedExplanation.summary }}</p>
@@ -71,7 +86,7 @@
 import { computed, ref, watch } from 'vue'
 import { BookOpen } from 'lucide-vue-next'
 import type { CodeLanguage, CodeLineExplanation } from '@/types'
-import { explainCodeLine } from '@/engine/codeExplainer'
+import { explainDocumentLines } from '@/engine/codeExplainer'
 import { useAssistantStore } from '@/stores/assistantStore'
 
 const props = defineProps<{
@@ -82,6 +97,10 @@ const props = defineProps<{
 
 const assistant = useAssistantStore()
 const codeLines = computed(() => props.code.split('\n'))
+
+const documentAnalysis = computed(() =>
+  explainDocumentLines(props.code, props.language, props.preauthoredLines)
+)
 
 const defaultLine = computed(() => {
   if (props.preauthoredLines?.length) return props.preauthoredLines[0].lineNumber
@@ -99,8 +118,18 @@ watch(
 )
 
 const selectedExplanation = computed(() => {
-  const lineText = codeLines.value[selectedLine.value - 1] ?? ''
-  return explainCodeLine(lineText, selectedLine.value, props.language, props.preauthoredLines)
+  return (
+    documentAnalysis.value.lines[selectedLine.value - 1] ?? {
+      lineNumber: selectedLine.value,
+      code: codeLines.value[selectedLine.value - 1] ?? '',
+      title: 'سطر فارغ للتنظيم',
+      summary: 'سطر فارغ للفصل البصري.',
+      tokens: [],
+      whyNameOrPattern: '',
+      runtimeEffect: '',
+      whatIfChanged: ''
+    }
+  )
 })
 </script>
 

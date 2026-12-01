@@ -130,6 +130,14 @@ const staticCommands = computed<PaletteItem[]>(() => [
     action: () => router.push('/simulator')
   },
   {
+    id: 'cmd-explainer',
+    groupLabel: 'أداة',
+    badgeClass: 'badge-cyan',
+    title: 'استوديو شرح الكود سطراً بسطر (HTML / CSS / JS)',
+    subtitle: 'الصق أي كود أو تصميم CSS واحصل على شرح مباشر بجانب كل سطر مع روابط القاموس',
+    action: () => router.push('/explainer')
+  },
+  {
     id: 'cmd-labs',
     groupLabel: 'مختبرات',
     badgeClass: 'badge-purple',

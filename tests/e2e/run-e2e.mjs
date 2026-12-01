@@ -186,7 +186,40 @@ async function run() {
     await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '13-debug-desktop.png') })
     results.push('8. Projects (18 stages), Thinking Studio, and Debug Mode rendered cleanly')
 
-    // 9. Settings + Light Theme Contrast Check + Export
+    // 9. Dedicated Line-by-Line Code Explainer Studio (/explainer)
+    await page.goto(`${BASE_URL}#/explainer`, { waitUntil: 'networkidle' })
+    await page.waitForSelector('.explainer-studio-page')
+    await page.waitForSelector('.matrix-row')
+    const initialRowCount = await page.locator('.matrix-row').count()
+    assert(initialRowCount > 10, `Expected starter HTML+CSS+JS rows on /explainer, got ${initialRowCount}`)
+    await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '17-explainer-desktop.png') })
+
+    // Clear starter code, switch preset to CSS design, click "اشرح لي الكود كامل سطراً بسطر"
+    await page.getByRole('button', { name: /مسح الكود للّصق كودك/ }).click()
+    await page.getByRole('button', { name: 'تصميم CSS احترافي' }).click()
+    await page.locator('[data-testid="explain-submit-btn"]').click()
+    await page.waitForTimeout(350)
+    const cssSummaryText = await page.locator('.matrix-row').nth(1).textContent()
+    assert(cssSummaryText && cssSummaryText.includes('الحشوة الداخلية'), `Expected padding explanation in row 2, got: ${cssSummaryText}`)
+    await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '17b-explainer-matrix-desktop.png') })
+
+    // Click Dictionary jump button and verify Quick Dictionary Modal opens with padding/margin term
+    await page.locator('.dict-quick-btn').first().click()
+    await page.waitForSelector('[role="dialog"]')
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(200)
+
+    // Switch to 3-pane Design Mode (HTML + CSS + JS) and verify Live Preview iframe isolation
+    await page.getByRole('tab', { name: /وضع التصميم الثلاثي/ }).click()
+    await page.getByRole('button', { name: /معاينة التصميم حياً/ }).click()
+    await page.waitForSelector('.preview-iframe')
+    const previewSandbox = await page.locator('.preview-iframe').getAttribute('sandbox')
+    assert(previewSandbox === 'allow-scripts', `Expected sandbox="allow-scripts" on explainer preview iframe, got ${previewSandbox}`)
+    await page.locator('[data-testid="explain-submit-btn"]').click()
+    await page.waitForTimeout(250)
+    results.push('9. Line-by-Line Code Explainer (/explainer): clear/preset/CSS-shorthand/dictionary-modal/3-pane/preview verified')
+
+    // 10. Settings + Light Theme Contrast Check + Export
     await page.goto(`${BASE_URL}#/settings`, { waitUntil: 'networkidle' })
     await page.waitForSelector('.settings-page')
     await page.getByRole('button', { name: 'الفاتح المريح' }).click()
@@ -195,15 +228,15 @@ async function run() {
     assert(themeAttr === 'light', 'Expected data-theme="light"')
     await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '14-settings-light-theme.png') })
     await page.getByRole('button', { name: 'الداكن الفخم' }).click()
-    results.push('9. Settings theme switching verified')
+    results.push('10. Settings theme switching verified')
 
-    // 10. Mobile Responsive Check (390x844 and 360x780) — ZERO horizontal overflow
+    // 11. Mobile Responsive Check (390x844 and 360x780) — ZERO horizontal overflow
     for (const vp of [
       { width: 390, height: 844, name: 'mobile-390' },
       { width: 360, height: 780, name: 'mobile-360' }
     ]) {
       await page.setViewportSize({ width: vp.width, height: vp.height })
-      for (const route of ['/', '/lessons/js-5', '/dictionary', '/labs']) {
+      for (const route of ['/', '/lessons/js-5', '/explainer', '/dictionary', '/labs']) {
         await page.goto(`${BASE_URL}#${route}`, { waitUntil: 'networkidle' })
         await page.waitForTimeout(480)
         const overflow = await page.evaluate(() => ({
@@ -220,9 +253,12 @@ async function run() {
         if (vp.name === 'mobile-390' && route === '/lessons/js-5') {
           await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '16-mobile-390-lesson.png') })
         }
+        if (vp.name === 'mobile-390' && route === '/explainer') {
+          await page.screenshot({ path: path.join(SCREENSHOTS_DIR, '18-explainer-mobile-390.png') })
+        }
       }
     }
-    results.push('10. Mobile responsive (390px & 360px) zero horizontal overflow verified')
+    results.push('11. Mobile responsive (390px & 360px) zero horizontal overflow verified')
 
     assert(consoleErrors.length === 0, `Console errors detected: ${consoleErrors.join(' | ')}`)
     assert(pageErrors.length === 0, `Uncaught page errors detected: ${pageErrors.join(' | ')}`)
